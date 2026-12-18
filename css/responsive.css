@@ -1,0 +1,90 @@
+/* Generis Villas: responsive layout.
+   The pages are built with flexbox and CSS grid that wrap on their own;
+   these rules fine-tune them for tablets and phones. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+img, svg, video { max-width: 100%; }
+img { height: auto; }
+input, select, button { font: inherit; max-width: 100%; }
+.photo { display: block; }
+img.photo { object-fit: cover; }
+
+/* Menu button: only shown on small screens */
+.nav-toggle { display: none; }
+
+/* ---------- Tablets and small laptops (900px and below) ---------- */
+@media (max-width: 900px) {
+  /* Property pages: booking panel straight after the photos */
+  .book-panel { order: -1; flex-basis: 100% !important; }
+
+  /* Search page: filters above the results, folded away until opened */
+  .filters { order: -1; flex-basis: 100% !important; }
+  .filters .filters-toggle { display: inline-flex; }
+  .filters form { display: none !important; }
+  .filters.is-open form { display: flex !important; }
+}
+.filters-toggle {
+  display: none; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 16px; border: 1px solid #CFCFCF; border-radius: 6px;
+  background: #fff; color: #141414; font-weight: 700; font-size: 15px; cursor: pointer;
+}
+
+/* ---------- Header menu (820px and below) ---------- */
+@media (max-width: 820px) {
+  .site-header-inner { flex-wrap: wrap !important; }
+  .site-header-inner > .logo-link { order: 1; }
+  .site-header-inner > .header-cta { order: 2; margin-left: auto; }
+  .site-header-inner > .nav-toggle { order: 3; }
+  .site-nav { order: 4; flex-basis: 100%; display: none !important; flex-direction: column !important; gap: 0 !important; padding: 4px 0 8px; }
+  .site-header.is-open .site-nav { display: flex !important; }
+  .site-nav a { display: flex !important; align-items: center; min-height: 48px; padding: 0 4px !important; border-top: 1px solid rgba(255,255,255,0.12); }
+  .nav-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border: 1px solid rgba(255,255,255,0.35); border-radius: 6px;
+    background: transparent; color: #fff; cursor: pointer;
+  }
+}
+
+/* ---------- Phones (600px and below) ---------- */
+@media (max-width: 600px) {
+  h1 { font-size: 38px !important; line-height: 1.05 !important; }
+  .logo-link img { width: 56px !important; height: 56px !important; }
+  .header-cta { padding: 10px 14px !important; font-size: 14px !important; }
+
+  /* Main buttons fill the width so they are easy to tap */
+  .btn-row > a { flex: 1 1 100%; text-align: center; justify-content: center; }
+
+  /* Property pages: price under the title, left aligned */
+  .price-block { align-items: flex-start !important; }
+  .price-block > div:last-child { width: 100%; }
+  .price-block > div:last-child > a { flex: 1 1 100%; text-align: center; }
+
+  /* Tables: tighter cells, labels and values both readable */
+  table th, table td { padding: 10px 12px !important; }
+  table th { width: 45% !important; }
+
+  /* Breathing room without wasting space */
+  section, main { scroll-margin-top: 12px; }
+}
+
+/* ---------- Small phones (420px and below) ---------- */
+@media (max-width: 420px) {
+  .two-col { grid-template-columns: minmax(0, 1fr) !important; }
+  .header-cta { display: none !important; }
+  .site-header.is-open .header-cta-mobile { display: flex !important; }
+}
+.header-cta-mobile { display: none !important; }
+.site-nav .header-cta-mobile { justify-content: center; margin-top: 8px; border-top: 0 !important; border-radius: 6px; }
+
+/* Search page tabs share the row evenly on phones */
+@media (max-width: 600px) {
+  [role="tablist"][aria-label="What are you looking for"] { align-self: stretch !important; flex-wrap: nowrap !important; }
+  [role="tablist"][aria-label="What are you looking for"] button { flex: 1 1 0; padding: 11px 6px !important; }
+  [role="tablist"] button { min-height: 44px; }
+}
+
+/* Respect people who turn off motion */
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
